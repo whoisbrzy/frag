@@ -1,0 +1,33 @@
+dialog { max-height: min(90dvh, 800px); overflow-y: auto; overscroll-behavior: contain; }
+#detail, #my-shelf { width: min(620px, 94vw); }
+#note-prefs { margin: 18px 0; border-top: 1px solid #47433d; border-bottom: 1px solid #47433d; padding: 12px 0; }
+summary { cursor: pointer; }
+.small-button { color: #e8efff; border: 1px solid #465574; border-radius: 20px; background: #222e46; padding: 7px 14px; }
+.detail-actions, .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.detail-actions { margin: 18px 0; }
+.chips button { font-size: .9rem; }
+#info > h2 { margin-top: 14px; }
+#info h2:focus { outline: none; }
+.source-bottle { color: #b7c8e8; }
+#info input, #info textarea { width: 100%; }
+#info textarea { display: block; margin-top: 8px; font: inherit; padding: 10px; resize: vertical; border-radius: 5px; background: #15181e; color: inherit; }
+.bottle-rows { display: grid; gap: 8px; margin: 14px 0 20px; }
+.bottle-row { display: grid; grid-template-columns: 58px minmax(0,1fr); align-items: center; gap: 14px; width: 100%; padding: 8px; text-align: left; color: inherit; border: 1px solid #414656; background: #1a1d24; border-radius: 8px; }
+.bottle-row:hover { border-color: #9db8e7; }
+#info .bottle-row img, .bottle-row img { width: 58px; height: 66px; object-fit: contain; background: white; border-radius: 4px; }
+.bottle-row span, .bottle-row strong, .bottle-row small { display: block; overflow-wrap: anywhere; }
+.bottle-row strong { margin: 3px 0; }
+.compare-pair, .compare-notes { display: grid; gap: 12px; }
+.compare-pair { grid-template-columns: repeat(2,minmax(0,1fr)); margin-block: 20px; }
+.compare-pair h3 { font-size: 1.3rem; }
+.compare-notes { grid-template-columns: repeat(3,minmax(0,1fr)); margin-bottom: 18px; }
+.compare-notes section { background: #171a20; border-radius: 6px; padding: 12px; overflow-wrap: anywhere; }
+.compare-notes section:nth-child(2) { background: #253149; }
+.compare-notes h4, .compare-notes p { margin: 0 0 6px; }
+@media(max-width:550px) {
+  #preferences { gap: 5px; }
+  #preferences button { padding: 7px 10px; font-size: .875rem; }
+  dialog { padding: 22px 16px; }
+  .compare-notes { grid-template-columns: 1fr; }
+  .compare-notes section:nth-child(2) { order: -1; }
+}

@@ -1,0 +1,79 @@
+@font-face {
+  font-family: Pacifico;
+  src: url("fonts/Pacifico-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  --ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+}
+body, h1, h2, h3, .specimen, small, .tag { font-family: var(--ui); }
+h2, h3 { font-weight: 600; }
+.brand, .night h1 em {
+  font-family: Pacifico, cursive;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: -.035em;
+}
+.brand { font-size: 32px; }
+.brand span { margin-left: 4px; font: 20px var(--ui); }
+.night h1 { line-height: 1.24; }
+.night h1 em { font-size: .88em; }
+.toolbar { display: flex; align-items: center; gap: 12px; }
+#theme-switch {
+  width: 40px; height: 40px; display: grid; place-items: center;
+  border-radius: 50%; border: 1px solid #53617b; background: #1d2c49;
+  color: #ffdf97; font: 24px/1 var(--ui);
+}
+.shelf { width: min(94%, 690px); }
+.shelf .specimen { flex: 1; min-width: 0; }
+.specimen span { max-width: 100%; line-height: 1.25; text-wrap: balance; overflow-wrap: anywhere; }
+.specimen { align-self: flex-start; }
+
+:root[data-theme="light"] { color-scheme: light; }
+[data-theme="light"] body { background: #f7f6f2; color: #25283a; }
+[data-theme="light"] header { background: #eef0f4; }
+[data-theme="light"] .night { background: linear-gradient(#eef0f4, #dce5f1 45%, #ffe1c1 92%); }
+[data-theme="light"] .night em, [data-theme="light"] .brand span { color: #515987; }
+[data-theme="light"] .night p, [data-theme="light"] .specimen { color: #303b52; }
+[data-theme="light"] .primary { color: white; background: #34425e; }
+[data-theme="light"] #theme-switch, [data-theme="light"] nav button, [data-theme="light"] .small-button {
+  background: #e4e9f2; color: #283650; border-color: #b6bfd0;
+}
+[data-theme="light"] .card, [data-theme="light"] dialog, [data-theme="light"] .bottle-row {
+  background: #fffdfa; color: #272a32; border-color: #c9c8c4;
+}
+[data-theme="light"] .card:hover, [data-theme="light"] .bottle-row:hover { border-color: #636b8c; }
+[data-theme="light"] .notes, [data-theme="light"] footer { color: #565965; }
+[data-theme="light"] small, [data-theme="light"] .source-bottle, [data-theme="light"] dialog a { color: #485781; }
+[data-theme="light"] input, [data-theme="light"] select, [data-theme="light"] #info textarea {
+  background: white; color: #222939; border: 1px solid #aeb3be;
+}
+[data-theme="light"] #filters button { color: #30374b; border-color: #abb3c4; }
+[data-theme="light"] #filters [aria-pressed="true"] { background: #34425e; color: white; }
+[data-theme="light"] .compare-notes section { background: #efede8; }
+[data-theme="light"] .compare-notes section:nth-child(2) { background: #dce6f6; }
+
+@media (max-width: 550px) {
+  .toolbar { gap: 6px; }
+  header { padding-inline: 3%; }
+  .brand { font-size: 26px; }
+  #theme-switch { width: 34px; height: 34px; }
+}
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .night-copy, .shelf .specimen { animation: arrive 550ms ease-out backwards; }
+  .shelf .specimen:nth-child(2) { animation-delay: 80ms; }
+  .shelf .specimen:nth-child(3) { animation-delay: 160ms; }
+  dialog[open] { animation: arrive 160ms ease-out; }
+  .card { transition: transform 160ms ease, border-color 160ms ease; }
+  @media (hover: hover) { .card:hover { transform: translateY(-2px); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .specimen canvas { transition: none; }
+  .specimen:hover canvas { transform: none; }
+}
